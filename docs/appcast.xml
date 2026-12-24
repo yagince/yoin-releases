@@ -3,6 +3,45 @@
     <channel>
         <title>Yoin</title>
         <item>
+            <title>1.4.0</title>
+            <pubDate>Thu, 24 Dec 2026 06:42:43 +0000</pubDate>
+            <link>https://github.com/yagince/yoin-releases/releases/tag/v1.4.0</link>
+            <sparkle:version>36</sparkle:version>
+            <sparkle:shortVersionString>1.4.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description sparkle:format="markdown"><![CDATA[# Yoin 1.4.0
+
+## 変更内容
+
+- 録音を始めると、文字起こしモデルの準備を待たずに声を受け取るようにしました。準備中に話した内容も、準備ができしだい最初から順に文字になります。
+  - Haas-ja、Parakeet、Kanariaでは、これまで準備が終わるまで声を受け取っていなかったため、話し始めが抜けることがありました。
+  - 準備中は「聞いています・準備中」と表示します。開始音は、マイクの声を実際に受け取り始めてから鳴ります。
+  - 準備が終わる前に録音を止めても、止めるまでに話した内容が文字になります。この場合は、準備が終わるまで待ってから文字にします。
+- 録音を終えた後や履歴から整形するとき、できた分から文章が表示されるようにしました。
+  - 途中の文章は「整形の途中です」と示します。保存、コピー、貼り付けに使うのは、これまでどおり完成した文章だけです。
+  - 字幕表示とミニ表示では、途中の文章は表示しません。
+
+## 改善・修正
+
+- 相手側の話者を分ける設定でも、話者モデルの準備を待たずに文字起こしを始めるようにしました。話者は、準備ができたあとで冒頭から割り当てます。
+- 文字起こしの準備に失敗したときは、録音を止めて理由を表示するようにしました。音声を保存する設定なら、受け取った音声が残り、履歴から文字起こしをやり直せます。
+- 整形モデル「Gemma 4 E4B Instruct」で、短い文字起こしの整形結果が出始めるまでの待ち時間を短くしました。
+- 文字起こしが声に追いつかないときの表示を、追いついたら自動で消すようにしました。遅れているのがマイクかシステム音声かも示します。
+  - 文字起こしを待つ音声をためておける量を、マイクとシステム音声のそれぞれで60秒分に増やしました。
+  - 音声が抜けた可能性がある録音では、終えたあとの画面でそのことを知らせます。
+  - 「macOS内蔵 Dictation」は、遅れの表示の対象外です。
+
+## 注意事項
+
+- 準備中にためておける声は、マイクとシステム音声のそれぞれで最長5分です。マイクのチャンネル数が多いと、これより短くなります。超えた場合は冒頭から抜け、画面で知らせます。
+
+
+[GitHubでリリースノートを見る](https://github.com/yagince/yoin-releases/releases/tag/v1.4.0)
+]]></description>
+            <enclosure url="https://github.com/yagince/yoin-releases/releases/download/v1.4.0/Yoin-1.4.0.dmg" length="35473376" type="application/octet-stream" sparkle:edSignature="rUEwMTyXEsMFKMWXGzmfrRuGvwQSDjhSloy1Yw3Psd+uQ9JhMZ5jUif6SckfOPQqQrqF+R2DWxeMWyzjtIiXBg=="/>
+        </item>
+        <item>
             <title>1.3.0</title>
             <pubDate>Thu, 24 Dec 2026 02:37:42 +0000</pubDate>
             <link>https://github.com/yagince/yoin-releases/releases/tag/v1.3.0</link>
@@ -58,39 +97,6 @@
 [GitHubでリリースノートを見る](https://github.com/yagince/yoin-releases/releases/tag/v1.2.1)
 ]]></description>
             <enclosure url="https://github.com/yagince/yoin-releases/releases/download/v1.2.1/Yoin-1.2.1.dmg" length="33466557" type="application/octet-stream" sparkle:edSignature="mQ3oZKZpcczuMIymhCGtbD7EtUY/CaOoF+ht5qcfhoyOOLm4MWzf1hxpNWjGAwjU/dSblCERzWRflIeZ7gtYBQ=="/>
-        </item>
-        <item>
-            <title>1.2.0</title>
-            <pubDate>Mon, 23 Nov 2026 11:37:58 +0000</pubDate>
-            <link>https://github.com/yagince/yoin-releases/releases/tag/v1.2.0</link>
-            <sparkle:version>33</sparkle:version>
-            <sparkle:shortVersionString>1.2.0</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="markdown"><![CDATA[# Yoin 1.2.0
-
-## 変更内容
-
-- 会話表示で収録している間、たまった会話から順に整形して、文字起こしの横へ足していけるようになりました。設定の「整形のタイミング」にある「会話表示では収録中から整形していく」でオンにできます（初期値はオフ）。
-  - 「終了後に自動で整形する」がオンなら、終了時は残りの会話だけを整形するので、長い会議でも終わってすぐ結果を読めます。
-  - オフなら終了時は何も整形せず、収録中の結果をそのまま残します。このとき、終了直前の会話は整形結果に入らないことがあります。
-  - 文字起こしと整形モデルが同時に動くため、Macの負荷は上がります。文字起こしに「Qwen3-ASR」を使うときは動きません。
-- 相手が話している間に入った短い相槌（「うん」など）と、物音を聞き違えたようなごく短い発話（「えっ？」など）を、画面の文字起こし・コピー・整形から除くようにしました。言葉の一覧で消すのではなく、発話の長さ・相手の発話との重なり・認識の確信度で判定します。保存される文字起こしは元のまま残ります。
-  - 設定の「文字起こし」にある「相槌と短い雑音を除く」でオン・オフを切り替えられます（初期値はオン）。履歴の表示にも同じ設定が反映されます。
-
-## 改善・修正
-
-- 「終了後に自動で整形する」がオフでも、コピーか自動ペーストがオンなら、文字起こしをそのまま結果として渡してウインドウを閉じるようにしました。これまでは整形をオフにすると、コピーもペーストもされず、ウインドウが開いたままでした。
-- 設定の「整形」を、「整形のタイミング」「結果の受け渡し」「整形プリセット」の3つに分けました。整形モデルと整形ルールが、選んだプリセットの中身であることが分かりやすくなります。
-
-## 注意事項
-
-- 自動整形をオフにしていて、コピー（初期値はオン）か自動ペーストがオンの場合、終了時に未整形の文字起こしがコピーされてウインドウが閉じるようになります。終了後に画面で文字起こしを確認してから整形したい場合は、コピーと自動ペーストをオフにしてください。
-
-
-[GitHubでリリースノートを見る](https://github.com/yagince/yoin-releases/releases/tag/v1.2.0)
-]]></description>
-            <enclosure url="https://github.com/yagince/yoin-releases/releases/download/v1.2.0/Yoin-1.2.0.dmg" length="33472326" type="application/octet-stream" sparkle:edSignature="czN1qjHlk1YVLqRdcLNyJQjUHYm0nTMirbbnf3eK2r3qu/0IC7Z2nUqQDulczGpv3HZ1Ed40fn169tPq290EBw=="/>
         </item>
     </channel>
 </rss>
