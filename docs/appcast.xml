@@ -3,6 +3,44 @@
     <channel>
         <title>Yoin</title>
         <item>
+            <title>1.3.0</title>
+            <pubDate>Thu, 24 Dec 2026 02:37:42 +0000</pubDate>
+            <link>https://github.com/yagince/yoin-releases/releases/tag/v1.3.0</link>
+            <sparkle:version>35</sparkle:version>
+            <sparkle:shortVersionString>1.3.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description sparkle:format="markdown"><![CDATA[# Yoin 1.3.0
+
+## 変更内容
+
+- 日本語に特化した文字起こしモデル「Haas-ja」を、開発元が公開しているv1.5に入れ替え、おすすめのモデルにしました。
+  - これまでのv1.0より文字の抜けと誤りが減りました。読み上げ音声などを使った手元の比較では、これまでのおすすめ「Parakeet 0.6B 日本語」よりも誤りが少なくなりました。
+  - 設定画面の「今すぐ取得」で約1.3 GBをダウンロードし、このMac向けの最適化まで済ませます。準備後の使用量は、最適化の結果を含めて約2.5 GBです。
+- 日本語に特化した文字起こしモデル「Kanaria v1.0」を選べるようにしました。
+  - 手元の比較では、誤りの少なさは「Parakeet 0.6B 日本語」と同じくらいでした。「はい」のような短い相づちは、抜けることがあります。日本語の会議には、Haas-ja v1.5をおすすめします。
+  - 設定画面の「今すぐ取得」で約1.1 GBをダウンロードし、このMacで使える形への変換まで済ませます。準備後の使用量は、変換結果を含めて約1 GBです。変換中は一時的に約2 GBの空き容量が必要です。
+- 選択中のモデルは自動では変わりません。新しくYoinを使い始めたときのモデルも、追加の取得が要らない「macOS内蔵 Dictation」のままです。
+
+## 改善・修正
+
+- 動画や会議の音声で、声の後ろに音楽や効果音が流れていると、相手側の文字起こしが抜けたり、1件も出なかったりすることがある問題を修正しました。
+  - 音楽が声と同じくらいの大きさだと、抜けや誤りはまだ増えます。声より大きいと、多くが抜けます。
+- 小さい声が、文字起こしから途中で抜けることがある問題を修正しました。
+  - この2つの修正は、発話の区切りごとに文字起こしをするモデル（Haas-ja、Parakeet、Qwen3-ASR）が対象です。
+- モデルのダウンロードが途中で中断されても、次回は続きから再開するようにしました。
+
+## 注意事項
+
+- **これまでHaas-ja v1.0を選んでいた場合は、更新後にモデルの準備が必要です。** 設定画面で「今すぐ取得」を押してv1.5を取得するか、別のモデルを選ぶまで、録音と文字起こしを始められません。自動ではダウンロードしないため、会議の前に準備を済ませてください。
+- v1.0のファイル（約1.1 GB）は自動では消えません。設定画面の「旧モデルを削除」で消せます。v1.0で作った文字起こしの履歴は、そのまま残ります。
+
+
+[GitHubでリリースノートを見る](https://github.com/yagince/yoin-releases/releases/tag/v1.3.0)
+]]></description>
+            <enclosure url="https://github.com/yagince/yoin-releases/releases/download/v1.3.0/Yoin-1.3.0.dmg" length="35394851" type="application/octet-stream" sparkle:edSignature="QLSduQpnXchdYLzH5DOEIc1sn6Y6FEIDlJE2wuen388ptCuqG+JRjDJKnMR2bdFAYC/sC5fXQL68kzZ18f7QBA=="/>
+        </item>
+        <item>
             <title>1.2.1</title>
             <pubDate>Tue, 24 Nov 2026 12:20:57 +0000</pubDate>
             <link>https://github.com/yagince/yoin-releases/releases/tag/v1.2.1</link>
@@ -53,32 +91,6 @@
 [GitHubでリリースノートを見る](https://github.com/yagince/yoin-releases/releases/tag/v1.2.0)
 ]]></description>
             <enclosure url="https://github.com/yagince/yoin-releases/releases/download/v1.2.0/Yoin-1.2.0.dmg" length="33472326" type="application/octet-stream" sparkle:edSignature="czN1qjHlk1YVLqRdcLNyJQjUHYm0nTMirbbnf3eK2r3qu/0IC7Z2nUqQDulczGpv3HZ1Ed40fn169tPq290EBw=="/>
-        </item>
-        <item>
-            <title>1.1.1</title>
-            <pubDate>Sat, 14 Nov 2026 12:52:53 +0000</pubDate>
-            <link>https://github.com/yagince/yoin-releases/releases/tag/v1.1.1</link>
-            <sparkle:version>32</sparkle:version>
-            <sparkle:shortVersionString>1.1.1</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="markdown"><![CDATA[# Yoin 1.1.1
-
-## 改善・修正
-
-- 文字起こしモデルに「Parakeet 日本語」または「Haas-ja」を選んでいるとき、相手側の話者が短い間で交代すると、複数人の発言が1人ぶんにまとまって表示される問題を修正しました。発言の途中で話者が変わった位置で、発話が分かれるようになります。
-  - 相手側の発話が、話者の交代だけでなく、相手が少し黙った間にあなたが話した位置でも分かれるようになります。
-  - 話者を判定できなかった語は「話者不明」として別に表示されることがあります。
-  - 「Qwen3-ASR」は対象外で、これまでどおり発話ごとに1人の話者が付きます。
-  - すでに保存済みのセッションの表示は変わりません。
-- 文字起こしモデルに「Parakeet 日本語」「Haas-ja」「Qwen3-ASR」を選んでいるとき、相手が間を置かずに話し続けると、発言の一部が文字にならずに抜けることがある問題を改善しました。長い発話を、語の途中ではなく息継ぎの位置で区切るようになります。
-- 「Parakeet 日本語」「Haas-ja」で、相手が話し続けているときに文字が表示されるまでの待ち時間を、最長12秒ほどから6秒ほどに短くしました。
-- 話者分離を使っているとき、2人目の相手の最初の発言が、あとから1人目の発言としてまとめ直されることがある問題を改善しました。
-
-
-[GitHubでリリースノートを見る](https://github.com/yagince/yoin-releases/releases/tag/v1.1.1)
-]]></description>
-            <enclosure url="https://github.com/yagince/yoin-releases/releases/download/v1.1.1/Yoin-1.1.1.dmg" length="33359250" type="application/octet-stream" sparkle:edSignature="TXLWjXHlQU60rNOxZld5t8aiD0aPyeajCAo2DdK2MMz2I5Ft0Q/7SZrL2dymLCQ+jWIKJhrnVGvST3566IbKCw=="/>
         </item>
     </channel>
 </rss>
