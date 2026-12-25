@@ -3,6 +3,38 @@
     <channel>
         <title>Yoin</title>
         <item>
+            <title>1.6.0</title>
+            <pubDate>Fri, 25 Dec 2026 06:59:38 +0000</pubDate>
+            <link>https://github.com/yagince/yoin-releases/releases/tag/v1.6.0</link>
+            <sparkle:version>38</sparkle:version>
+            <sparkle:shortVersionString>1.6.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description sparkle:format="markdown"><![CDATA[# Yoin 1.6.0
+
+## 変更内容
+
+- 整形モデルに「Gemma 4 E4B 軽量版」を追加しました。「Gemma 4 E4B Instruct」より約2GB小さく、使うメモリも約1GB少ない、短い文章向きのモデルです。
+  - 設定の整形モデルから取得して選べます。いま選んでいるモデルは変わりません。
+
+## 改善・修正
+
+- Gemma 4のライセンス表示を直しました。
+  - 「Gemma 4 E4B Instruct」の表示を、正しい「Apache-2.0」にしました。
+  - 「Gemma 4 E2B Instruct」の、開けなかったライセンスのリンクを直しました。
+- 使用許諾契約の説明を、Gemma 3とGemma 4で書き分けました。Gemma 4にはApache License 2.0が適用されます。
+
+## 注意事項
+
+- 「Gemma 4 E4B 軽量版」は、「Gemma 4 E4B Instruct」より整形が速くなるわけではありません。
+- 「Gemma 4 E4B 軽量版」は、会議の文字起こしで、否定した内容を逆に書くことがあります。会議の整形には「Gemma 4 E4B Instruct」をおすすめします。
+
+
+[GitHubでリリースノートを見る](https://github.com/yagince/yoin-releases/releases/tag/v1.6.0)
+]]></description>
+            <enclosure url="https://github.com/yagince/yoin-releases/releases/download/v1.6.0/Yoin-1.6.0.dmg" length="35634367" type="application/octet-stream" sparkle:edSignature="ewU3ty293eSZi9URwNDeYsgtNcipi84I4dyw7LoZkYaZnq51uJoTIabIq/S5zRNDpMFUahKK6uV4IxMXUZsJAw=="/>
+        </item>
+        <item>
             <title>1.5.0</title>
             <pubDate>Fri, 25 Dec 2026 02:24:39 +0000</pubDate>
             <link>https://github.com/yagince/yoin-releases/releases/tag/v1.5.0</link>
@@ -81,44 +113,6 @@
 [GitHubでリリースノートを見る](https://github.com/yagince/yoin-releases/releases/tag/v1.4.0)
 ]]></description>
             <enclosure url="https://github.com/yagince/yoin-releases/releases/download/v1.4.0/Yoin-1.4.0.dmg" length="35473376" type="application/octet-stream" sparkle:edSignature="rUEwMTyXEsMFKMWXGzmfrRuGvwQSDjhSloy1Yw3Psd+uQ9JhMZ5jUif6SckfOPQqQrqF+R2DWxeMWyzjtIiXBg=="/>
-        </item>
-        <item>
-            <title>1.3.0</title>
-            <pubDate>Thu, 24 Dec 2026 02:37:42 +0000</pubDate>
-            <link>https://github.com/yagince/yoin-releases/releases/tag/v1.3.0</link>
-            <sparkle:version>35</sparkle:version>
-            <sparkle:shortVersionString>1.3.0</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="markdown"><![CDATA[# Yoin 1.3.0
-
-## 変更内容
-
-- 日本語に特化した文字起こしモデル「Haas-ja」を、開発元が公開しているv1.5に入れ替え、おすすめのモデルにしました。
-  - これまでのv1.0より文字の抜けと誤りが減りました。読み上げ音声などを使った手元の比較では、これまでのおすすめ「Parakeet 0.6B 日本語」よりも誤りが少なくなりました。
-  - 設定画面の「今すぐ取得」で約1.3 GBをダウンロードし、このMac向けの最適化まで済ませます。準備後の使用量は、最適化の結果を含めて約2.5 GBです。
-- 日本語に特化した文字起こしモデル「Kanaria v1.0」を選べるようにしました。
-  - 手元の比較では、誤りの少なさは「Parakeet 0.6B 日本語」と同じくらいでした。「はい」のような短い相づちは、抜けることがあります。日本語の会議には、Haas-ja v1.5をおすすめします。
-  - 設定画面の「今すぐ取得」で約1.1 GBをダウンロードし、このMacで使える形への変換まで済ませます。準備後の使用量は、変換結果を含めて約1 GBです。変換中は一時的に約2 GBの空き容量が必要です。
-- 選択中のモデルは自動では変わりません。新しくYoinを使い始めたときのモデルも、追加の取得が要らない「macOS内蔵 Dictation」のままです。
-
-## 改善・修正
-
-- 動画や会議の音声で、声の後ろに音楽や効果音が流れていると、相手側の文字起こしが抜けたり、1件も出なかったりすることがある問題を修正しました。
-  - 音楽が声と同じくらいの大きさだと、抜けや誤りはまだ増えます。声より大きいと、多くが抜けます。
-- 小さい声が、文字起こしから途中で抜けることがある問題を修正しました。
-  - この2つの修正は、発話の区切りごとに文字起こしをするモデル（Haas-ja、Parakeet、Qwen3-ASR）が対象です。
-- モデルのダウンロードが途中で中断されても、次回は続きから再開するようにしました。
-
-## 注意事項
-
-- **これまでHaas-ja v1.0を選んでいた場合は、更新後にモデルの準備が必要です。** 設定画面で「今すぐ取得」を押してv1.5を取得するか、別のモデルを選ぶまで、録音と文字起こしを始められません。自動ではダウンロードしないため、会議の前に準備を済ませてください。
-- v1.0のファイル（約1.1 GB）は自動では消えません。設定画面の「旧モデルを削除」で消せます。v1.0で作った文字起こしの履歴は、そのまま残ります。
-
-
-[GitHubでリリースノートを見る](https://github.com/yagince/yoin-releases/releases/tag/v1.3.0)
-]]></description>
-            <enclosure url="https://github.com/yagince/yoin-releases/releases/download/v1.3.0/Yoin-1.3.0.dmg" length="35394851" type="application/octet-stream" sparkle:edSignature="QLSduQpnXchdYLzH5DOEIc1sn6Y6FEIDlJE2wuen388ptCuqG+JRjDJKnMR2bdFAYC/sC5fXQL68kzZ18f7QBA=="/>
         </item>
     </channel>
 </rss>
