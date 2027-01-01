@@ -3,6 +3,33 @@
     <channel>
         <title>Yoin</title>
         <item>
+            <title>1.8.0</title>
+            <pubDate>Fri, 01 Jan 2027 14:22:16 +0000</pubDate>
+            <link>https://github.com/yagince/yoin-releases/releases/tag/v1.8.0</link>
+            <sparkle:version>40</sparkle:version>
+            <sparkle:shortVersionString>1.8.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description sparkle:format="markdown"><![CDATA[# Yoin 1.8.0
+
+## 変更内容
+
+- 短い連絡やメッセージを音声で入力するときに使える整形プリセット「自動補正」を追加しました。「えーと」などのつなぎ言葉を省き、文脈から判断できる誤字を直します。三つ以上の項目を続けて話すと、箇条書きにします。
+- すでにYoinをお使いの場合は、更新後の初回起動時に「自動補正」が一覧の末尾に加わります。同じ名前のプリセットがある場合は追加しません。選択中のプリセットやショートカットは変わりません。
+- 設定の「整形プリセット」で「自動補正」を選び、「…」から複製すると、元のルールを残したまま自分用に調整できます。「自動補正」を削除しても、自動で追加し直すことはありません。
+
+言い直しが残ったり、名前や日時が変わったりすることがあります。メッセージを送る前に内容をご確認ください。
+
+## 改善・修正
+
+- 保存済みのプリセットを読み込めないときに、元のデータを初期設定で上書きしないようにしました。この場合は、変更が保存されないことを設定画面に表示します。
+
+
+[GitHubでリリースノートを見る](https://github.com/yagince/yoin-releases/releases/tag/v1.8.0)
+]]></description>
+            <enclosure url="https://github.com/yagince/yoin-releases/releases/download/v1.8.0/Yoin-1.8.0.dmg" length="35789626" type="application/octet-stream" sparkle:edSignature="dZwdxDrM6+FImk+4ZIcJd13x9b0/5Ea7HfrmSd7vDQR9opsmf7Rz0uAC3waECC4gbVCGeP/S0OZe4I4kaoFnAQ=="/>
+        </item>
+        <item>
             <title>1.7.0</title>
             <pubDate>Thu, 31 Dec 2026 10:43:30 +0000</pubDate>
             <link>https://github.com/yagince/yoin-releases/releases/tag/v1.7.0</link>
@@ -65,47 +92,6 @@
 [GitHubでリリースノートを見る](https://github.com/yagince/yoin-releases/releases/tag/v1.6.0)
 ]]></description>
             <enclosure url="https://github.com/yagince/yoin-releases/releases/download/v1.6.0/Yoin-1.6.0.dmg" length="35634367" type="application/octet-stream" sparkle:edSignature="ewU3ty293eSZi9URwNDeYsgtNcipi84I4dyw7LoZkYaZnq51uJoTIabIq/S5zRNDpMFUahKK6uV4IxMXUZsJAw=="/>
-        </item>
-        <item>
-            <title>1.5.0</title>
-            <pubDate>Fri, 25 Dec 2026 02:24:39 +0000</pubDate>
-            <link>https://github.com/yagince/yoin-releases/releases/tag/v1.5.0</link>
-            <sparkle:version>37</sparkle:version>
-            <sparkle:shortVersionString>1.5.0</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="markdown"><![CDATA[# Yoin 1.5.0
-
-## 変更内容
-
-- スピーカーで会議を聞いているとき、相手の声がマイクにも入り、「自分」の発話として重複して出るのを減らしました。
-  - 重複した部分を、画面の文字起こし、コピー、整形から除きます。保存する文字起こしは元のまま残ります。
-  - これまでの録音も、音声を保存していれば、文字起こしをやり直すと同じように除かれます。
-  - 設定の「相槌と短い雑音を除く」を「相槌・短い雑音・回り込みを除く」に改めました。オフにすると、除かずにすべて表示します。
-- 録音を始めてから最初の文字が出るまでの待ち時間を短くしました。対象は「Haas-ja v1.5」「Kanaria v1.0」「Parakeet 0.6B」です。
-  - 選んでいるモデルをアプリの起動後に読み込み、次の録音でも使い回します。まだ取得していないモデルを、自動で取得することはありません。
-  - Macのメモリが足りなくなるとモデルを手放します。その次の録音では、これまでと同じように読み込みを待ちます。
-- 録音を終了してから結果がコピーされるまでの待ち時間を短くしました。対象は、「整形しない」を選んでいるときと、終了後の自動整形をオフにしているときです。
-  - 最後の発話が文字になったら、履歴への保存を待たずにコピーします。保存に失敗しても、本文はクリップボードに残ります。
-  - 自動ペーストは、これまでどおり保存のあとに行います。
-
-## 改善・修正
-
-- 整形しないときに、録音の終了直後に「文字起こしを整えています」と一瞬表示される問題を修正しました。
-- 2回目以降の録音を始めたとき、前回の文字起こしや結果が一瞬表示される問題を修正しました。
-- 一時停止中の録音を終了した直後に次の録音を始めると、前の録音の結果が残らないことがある問題を修正しました。
-- 終了音を鳴らす準備の間、保存や自動ペーストが待たされることがある問題を修正しました。
-
-## 注意事項
-
-- 相手の声の重複は、すべてはなくなりません。相手と同時に話したところや、話し手が入れ替わる前後では残ることがあります。
-- 「macOS内蔵 Dictation」では、ほかのモデルより重複が多めに残ります。まれに、自分の言葉が除かれることもあります。
-- 「Qwen3-ASR」では、重複を除く効果を実際のモデルで確かめていません。
-
-
-[GitHubでリリースノートを見る](https://github.com/yagince/yoin-releases/releases/tag/v1.5.0)
-]]></description>
-            <enclosure url="https://github.com/yagince/yoin-releases/releases/download/v1.5.0/Yoin-1.5.0.dmg" length="35539301" type="application/octet-stream" sparkle:edSignature="9Ozt1HNumS4gEDhhwD3sjmr2uof8cRxJW4iArnhtVAINvuQz4d7U+F+2kx+F5iewuSmhvgG3mmrTu4WnI72PDg=="/>
         </item>
     </channel>
 </rss>
